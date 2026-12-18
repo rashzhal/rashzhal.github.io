@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Portofolio Raisah Zharifah</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero (judul + kartu tentang saya), lalu education, pengalaman kerja, organisasi, video, brand, tools, sertifikasi, kontak */
+:root{
+  --pink:#FF9ACB; --fuchsia:#D61F8F; --purple:#7B3FE4; --yellow:#FFD93D; --blue:#BFE3FF; --lilac:#DCC8FF;
+  --chip-fg:#2A1442;
+  --bg:#FFF6FB; --surface:#FFFFFF; --fg:#2A1442; --muted:#6B5A82; --line:#EBD9F2;
+  --accent:#D61F8F; --accent-fg:#FFFFFF; --slot:#E8F3FF; --mark:#FFE680;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1030; --surface:#261844; --fg:#FBEFFF; --muted:#BBA6D6; --line:#3A2A5E;
+  --accent:#FF6FBF; --accent-fg:#1B1030; --slot:#2B1F4D; --mark:#5B2FA8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1030; --surface:#261844; --fg:#FBEFFF; --muted:#BBA6D6; --line:#3A2A5E;
+  --accent:#FF6FBF; --accent-fg:#1B1030; --slot:#2B1F4D; --mark:#5B2FA8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(var(--line) 1.4px,transparent 1.4px);background-size:26px 26px;background-attachment:local}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:40px 72px}
+.hero > *{min-width:0}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:16px;background:var(--yellow);color:var(--chip-fg);padding:5px 12px;border-radius:99px}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.2rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{max-width:34ch;color:var(--muted);margin:20px 0 28px;font-size:1.15rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:600;text-decoration:none;font-size:.95rem;border:2px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.about-card{background:var(--surface);border:2px solid var(--fg);border-radius:18px;padding:28px;box-shadow:10px 10px 0 var(--purple)}
+.about-card h2{font-size:1.4rem;margin-bottom:14px}
+.about-card p{margin:0 0 14px;font-size:.98rem}
+.about-card p:last-child{margin-bottom:0}
+
+/* slot media */
+.clip,.shot{position:relative;width:100%;max-width:100%;background:var(--slot);border:2px solid var(--fg);border-radius:14px;overflow:hidden}
+.clip{aspect-ratio:9/16}
+.shot{aspect-ratio:4/5}
+.shot.wide{aspect-ratio:4/3}
+.clip video,.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot.wide img,.shot.portrait img{object-fit:contain;background:var(--surface)}
+.shot.portrait{aspect-ratio:1059/1500;max-width:380px}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;color:var(--muted);font-size:.82rem}
+.ph svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.6}
+.has .ph{display:none}
+.tag{position:absolute;left:10px;bottom:10px;background:var(--yellow);color:var(--chip-fg);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;z-index:2}
+
+.clip[data-kind="video"]{cursor:pointer}
+.snd{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;border:2px solid var(--fg);background:var(--yellow);color:var(--chip-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0}
+.snd svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.hint{margin:-12px 0 18px;color:var(--muted);font-size:.9rem}
+/* foto kepanitiaan: tinggi sama, lebar mengikuti foto, tidak dipotong */
+.pic{position:relative;flex:0 0 auto;height:280px;width:210px;background:var(--slot);border:2px solid var(--fg);border-radius:14px;overflow:hidden;scroll-snap-align:start}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic.has{width:auto}
+.pic.has img{position:static;width:auto;height:100%}
+
+section{padding-block:56px;border-top:2px dashed var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em}
+h2 span{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 4px;margin:0 -4px}
+section>h2{margin-bottom:28px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+
+.swipe-nav{display:flex;gap:8px;margin:18px 0 12px}
+.swipe-nav button,.reel-nav button{width:44px;height:44px;border-radius:99px;border:2px solid var(--fg);background:var(--yellow);color:var(--chip-fg);font-size:1.1rem;cursor:pointer}
+.reel-nav{display:flex;gap:8px}
+.swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;min-width:0}
+.swipe .shot{flex:0 0 min(210px,56vw);scroll-snap-align:start}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;min-width:0}
+.reel .clip{flex:0 0 min(230px,62vw);scroll-snap-align:start}
+
+.roles{display:grid}
+.role{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.role:first-child{border-top:1px solid var(--line)}
+.when{font-weight:600;color:var(--accent);font-size:.92rem}
+.role h3{font-size:1.25rem;font-weight:700;margin-bottom:4px}
+.role .org{font-weight:500;margin-bottom:8px}
+.role p{margin:0;color:var(--muted);font-size:.95rem}
+.edu .role h3{margin-bottom:2px}
+
+.comm{list-style:none;margin:40px 0 0;padding:0}
+.comm li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.comm li:first-child{border-top:1px solid var(--line)}
+.comm .role-name{font-weight:600;text-align:right}
+.comm .yr{color:var(--muted)}
+.sub-title{font-family:var(--display);font-size:1.3rem;font-weight:700;margin:44px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);padding:11px 22px;color:var(--chip-fg);border:2px solid var(--fg);border-radius:99px;background:var(--pink)}
+.chips span:nth-child(4n+2){background:var(--blue)}
+.chips span:nth-child(4n+3){background:var(--yellow)}
+.chips span:nth-child(4n+4){background:var(--lilac)}
+.tool-group{margin-bottom:22px}
+.tool-group:last-child{margin-bottom:0}
+.tool-group .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:10px}
+.tools .chips span{font-size:1rem;padding:9px 18px}
+
+.cert{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.cert h3{font-size:1.6rem;margin-bottom:6px}
+.cert p{margin:0;color:var(--muted)}
+
+footer.contact{padding-block:56px 48px;border-top:2px dashed var(--line)}
+footer h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.03em;max-width:14ch;margin-bottom:24px}
+.contact-list{display:grid;gap:12px;max-width:460px}
+.contact-list .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--surface);border:2px solid var(--fg);border-radius:14px}
+.contact-list .k{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.contact-list .v{font-weight:600;word-break:break-all;user-select:all}
+.contact-list a.v{color:var(--accent);text-decoration:none;user-select:auto}
+.copy{flex:0 0 auto;padding:7px 14px;border-radius:99px;border:2px solid var(--fg);background:var(--yellow);color:var(--chip-fg);font-weight:600;font-size:.82rem;cursor:pointer;font-family:var(--body)}
+.contact-list .row > div{min-width:0}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-block:20px 48px}
+  .cert{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:6px}
+  .pic{height:230px;width:175px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Raisah<b>.</b></div>
+    <nav aria-label="Navigasi">
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#kerja">Pengalaman</a>
+      <a href="#organisasi">Organisasi</a>
+      <a href="#karya">Video</a>
+      <a href="#sertifikasi">Sertifikasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Content creator</div>
+      <h1>Hai, aku <em>Raisah.</em></h1>
+      <p class="sub">Content creator. Lulusan S1 Statistika Universitas Padjadjaran.</p>
+      <div class="btns">
+        <a class="btn primary" href="#karya">Lihat video</a>
+        <a class="btn" href="#kontak">Kontak</a>
+      </div>
+    </div>
+    <div class="about-card">
+      <h2>Tentang saya</h2>
+      <p>Hallo! Saya Raisah Zharifah, lulusan S1 Statistika Universitas Padjadjaran yang kini menekuni dunia content creator di Instagram dan TikTok. Saya belajar membuat konten secara otodidak, dengan Canva untuk desain visual dan CapCut untuk editing video. Dalam mengolah visual, saya juga memanfaatkan bantuan AI untuk menyempurnakan hasil, misalnya merapikan komposisi dan memperbaiki pencahayaan pada foto asli.</p>
+      <p>Kemampuan saya telah dinyatakan kompeten lewat sertifikasi Content Creator dari BNSP, dan terus saya kembangkan lewat kerja sama dengan berbagai brand. Saya senang bereksperimen, terbuka terhadap masukan, dan selalu berusaha membuat konten yang menarik sekaligus bermanfaat bagi audiens.</p>
+    </div>
+  </div>
+
+  <section id="pendidikan" class="edu">
+    <h2><span>Pendidikan</span></h2>
+    <div class="roles">
+      <div class="role">
+        <div class="when">2022 – 2026</div>
+        <div>
+          <h3>S1 Statistika</h3>
+          <div class="org">Universitas Padjadjaran</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kerja">
+    <h2><span>Pengalaman kerja</span></h2>
+    <div class="roles">
+      <div class="role">
+        <div class="when">Agustus 2026 – Oktober 2026</div>
+        <div>
+          <h3>Co-founder</h3>
+          <div class="org">Moodie</div>
+          <p>Membuat desain feed Instagram dan konten TikTok untuk usaha es krim gabin.</p>
+          <div class="swipe-block">
+            <div class="swipe-nav"><button type="button" data-dir="-1" aria-label="Geser ke kiri">←</button><button type="button" data-dir="1" aria-label="Geser ke kanan">→</button></div>
+            <div class="swipe">
+              <div class="shot" data-kind="img" data-src="img/moodie-1.jpg" data-label="Desain Moodie 1"></div>
+              <div class="shot" data-kind="img" data-src="img/moodie-2.jpg" data-label="Desain Moodie 2"></div>
+              <div class="shot" data-kind="img" data-src="img/moodie-3.jpg" data-label="Desain Moodie 3"></div>
+              <div class="shot" data-kind="img" data-src="img/moodie-4.jpg" data-label="Desain Moodie 4"></div>
+              <div class="shot" data-kind="img" data-src="img/moodie-5.jpg" data-label="Desain Moodie 5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Februari 2025 – Agustus 2025</div>
+        <div>
+          <h3>Graphic Designer</h3>
+          <div class="org">TemuDataku</div>
+          <p>Membuat desain grafis untuk kebutuhan konten digital TemuDataku.</p>
+          <div class="swipe-block">
+            <div class="swipe-nav"><button type="button" data-dir="-1" aria-label="Geser ke kiri">←</button><button type="button" data-dir="1" aria-label="Geser ke kanan">→</button></div>
+            <div class="swipe">
+              <div class="shot" data-kind="img" data-src="img/temudataku-1.jpg" data-label="Desain TemuDataku 1"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-2.jpg" data-label="Desain TemuDataku 2"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-3.jpg" data-label="Desain TemuDataku 3"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-4.jpg" data-label="Desain TemuDataku 4"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-5.jpg" data-label="Desain TemuDataku 5"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-6.jpg" data-label="Desain TemuDataku 6"></div>
+              <div class="shot" data-kind="img" data-src="img/temudataku-7.jpg" data-label="Desain TemuDataku 7"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="organisasi">
+    <h2><span>Pengalaman organisasi</span></h2>
+    <div class="roles">
+      <div class="role">
+        <div class="when">Februari 2026 – Juli 2026</div>
+        <div>
+          <h3>Staf Media Kreatif</h3>
+          <div class="org">GenBI Unpad</div>
+          <div class="swipe-block">
+            <div class="swipe-nav"><button type="button" data-dir="-1" aria-label="Geser ke kiri">←</button><button type="button" data-dir="1" aria-label="Geser ke kanan">→</button></div>
+            <div class="swipe">
+              <div class="shot" data-kind="img" data-src="img/genbi-1.jpg" data-label="Desain GenBI 1"></div>
+              <div class="shot" data-kind="img" data-src="img/genbi-2.jpg" data-label="Desain GenBI 2"></div>
+              <div class="shot" data-kind="img" data-src="img/genbi-3.jpg" data-label="Desain GenBI 3"></div>
+              <div class="shot" data-kind="img" data-src="img/genbi-4.jpg" data-label="Desain GenBI 4"></div>
+              <div class="shot" data-kind="img" data-src="img/genbi-5.jpg" data-label="Desain GenBI 5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Kepanitiaan dan organisasi lain</h3>
+    <ul class="comm">
+      <li><span>BEM KEMA Unpad <span class="yr">· 2024</span></span><span class="role-name">Staf Departemen Seni, Budaya, dan Olahraga</span></li>
+      <li><span>BE Himasta FMIPA Unpad <span class="yr">· 2024</span></span><span class="role-name">Staf Departemen Seni, Budaya, dan Olahraga</span></li>
+      <li><span>Putra Putri Padjadjaran <span class="yr">· 2024</span></span><span class="role-name">Project Supervisor</span></li>
+      <li><span>Studi Pengenalan Lingkungan (SPL) Himasta FMIPA Unpad <span class="yr">· 2024</span></span><span class="role-name">Ketua Divisi Pendamping Kelompok</span></li>
+      <li><span>Statistics Day <span class="yr">· 2024</span></span><span class="role-name">Staf Divisi Acara</span></li>
+      <li><span>Putra Putri MIPA <span class="yr">· 2023</span></span><span class="role-name">Ketua Divisi Acara</span></li>
+      <li><span>PRABU Unpad <span class="yr">· 2023</span></span><span class="role-name">Staf Divisi Fasilitator</span></li>
+    </ul>
+
+    <div class="swipe-block">
+      <div class="swipe-nav"><button type="button" data-dir="-1" aria-label="Geser ke kiri">←</button><button type="button" data-dir="1" aria-label="Geser ke kanan">→</button></div>
+      <div class="swipe">
+        <div class="pic" data-kind="photo" data-src="img/foto-1.jpg" data-label="Foto 1"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-2.jpg" data-label="Foto 2"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-3.jpg" data-label="Foto 3"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-4.jpg" data-label="Foto 4"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-5.jpg" data-label="Foto 5"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-6.jpg" data-label="Foto 6"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-7.jpg" data-label="Foto 7"></div>
+        <div class="pic" data-kind="photo" data-src="img/foto-8.jpg" data-label="Foto 8"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="karya">
+    <div class="sec-head">
+      <h2><span>Video content creator</span></h2>
+      <div class="reel-nav">
+        <button type="button" id="prev" aria-label="Video sebelumnya">←</button>
+        <button type="button" id="next" aria-label="Video berikutnya">→</button>
+      </div>
+    </div>
+    <p class="hint">Ketuk video untuk menyalakan suara. Hanya satu video yang bersuara dalam satu waktu.</p>
+    <div class="reel" id="reel">
+      <div class="clip" data-kind="video" data-src="vid/avoskin.mp4" data-label="Avoskin"></div>
+      <div class="clip" data-kind="video" data-src="vid/clear.mp4" data-label="Clear"></div>
+      <div class="clip" data-kind="video" data-src="vid/gojek.mp4" data-label="Gojek"></div>
+      <div class="clip" data-kind="video" data-src="vid/kabobs.mp4" data-label="Kabobs"></div>
+      <div class="clip" data-kind="video" data-src="vid/rivera.mp4" data-label="Rivera"></div>
+      <div class="clip" data-kind="video" data-src="vid/vaseline.mp4" data-label="Vaseline"></div>
+      <div class="clip" data-kind="video" data-src="vid/video-sertifikasi.mp4" data-label="Video Sertifikasi"></div>
+    </div>
+  </section>
+
+  <section id="brand">
+    <h2><span>Brand yang pernah bekerja sama</span></h2>
+    <div class="chips">
+      <span>Avoskin</span><span>Clear</span><span>Gojek</span><span>Kabobs</span><span>Rivera</span><span>Vaseline</span>
+    </div>
+  </section>
+
+  <section id="tools" class="tools">
+    <h2><span>Tools yang digunakan</span></h2>
+    <div class="tool-group">
+      <div class="lbl">Desain dan editing</div>
+      <div class="chips"><span>Canva</span><span>CapCut</span></div>
+    </div>
+    <div class="tool-group">
+      <div class="lbl">AI</div>
+      <div class="chips"><span>Gemini</span><span>ChatGPT</span><span>Claude</span></div>
+    </div>
+    <div class="tool-group">
+      <div class="lbl">Dokumen dan data</div>
+      <div class="chips"><span>Excel</span><span>Word</span></div>
+    </div>
+  </section>
+
+  <section id="sertifikasi">
+    <div class="cert">
+      <div class="shot portrait" data-kind="img" data-src="img/sertifikat-bnsp.jpg" data-label="Sertifikat BNSP Content Creator"></div>
+      <div>
+        <h2 style="margin-bottom:20px"><span>Sertifikasi</span></h2>
+        <h3>Content Creator</h3>
+        <p>Kualifikasi: Pembuatan Video Content Creator</p>
+        <p>Sertifikat Kompetensi BNSP, melalui LSP Digital Teknologi Informasi Indonesia</p>
+        <p>Diterbitkan 26 Februari 2025, berlaku 3 tahun</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact" id="kontak">
+    <h2>Yuk, kenalan dan kolaborasi.</h2>
+    <div class="contact-list">
+      <div class="row">
+        <div><div class="k">Email</div><div class="v" id="email">raisahchacha@gmail.com</div></div>
+        <button type="button" class="copy" id="copy-email">Salin</button>
+      </div>
+      <div class="row">
+        <div><div class="k">Instagram</div><a class="v" href="https://www.instagram.com/rashzhal_" target="_blank" rel="noopener">@rashzhal_</a></div>
+      </div>
+      <div class="row">
+        <div><div class="k">TikTok</div><a class="v" href="https://www.tiktok.com/@rashzhrfl" target="_blank" rel="noopener">@rashzhrfl</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var icoVid='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8.5v7l6-3.5z"/></svg>';
+  var icoImg='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>';
+  var icoOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  var icoOn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
+  var vids=[];
+  function setSnd(c,on){var b=c.querySelector('.snd');if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Matikan suara':'Nyalakan suara');b.innerHTML=on?icoOn:icoOff;}
+  function muteAll(except){vids.forEach(function(c){var v=c.querySelector('video');if(v&&c!==except&&!v.muted){v.muted=true;setSnd(c,false);}});}
+  function toggle(c){
+    var v=c.querySelector('video');if(!v)return;
+    if(v.muted){muteAll(c);v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){});setSnd(c,true);}
+    else{v.muted=true;setSnd(c,false);}
+  }
+  document.querySelectorAll('[data-kind]').forEach(function(c){
+    var kind=c.getAttribute('data-kind');
+    var label=c.getAttribute('data-label')||'';
+    var src=c.getAttribute('data-src');
+    var ph=document.createElement('div');ph.className='ph';
+    ph.innerHTML=(kind==='video'?icoVid:icoImg)+'<span>'+label+' belum diisi</span>';
+    c.appendChild(ph);
+    if(kind==='video'){
+      var t=document.createElement('span');t.className='tag';t.textContent=label;c.appendChild(t);
+      if(src){
+        var v=document.createElement('video');
+        v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';
+        v.setAttribute('muted','');v.setAttribute('playsinline','');
+        v.src=src;
+        v.addEventListener('loadeddata',function(){c.classList.add('has');});
+        c.insertBefore(v,ph);
+        var sb=document.createElement('button');sb.type='button';sb.className='snd';
+        sb.setAttribute('aria-pressed','false');sb.setAttribute('aria-label','Nyalakan suara');sb.innerHTML=icoOff;
+        c.appendChild(sb);vids.push(c);
+        c.addEventListener('click',function(){toggle(c);});
+      }
+    }else if(src){
+      var im=document.createElement('img');
+      im.alt=label;im.loading='lazy';
+      im.addEventListener('load',function(){c.classList.add('has');});
+      im.src=src;
+      c.insertBefore(im,ph);
+    }
+  });
+  // video diputar saat terlihat, dijeda saat keluar layar
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target.querySelector('video');if(!v)return;
+        if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();if(!v.muted){v.muted=true;setSnd(e.target,false);}}
+      });
+    },{threshold:.4});
+    document.querySelectorAll('.clip').forEach(function(c){io.observe(c);});
+  }
+  // geser ke samping
+  function wire(row,prev,next){
+    function step(d){var f=row.firstElementChild;if(!f)return;row.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'});}
+    if(prev)prev.onclick=function(){step(-1)};
+    if(next)next.onclick=function(){step(1)};
+    row.tabIndex=0;
+    row.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+      if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+    });
+  }
+  wire(document.getElementById('reel'),document.getElementById('prev'),document.getElementById('next'));
+  document.querySelectorAll('.swipe-block').forEach(function(b){
+    var btns=b.querySelectorAll('.swipe-nav button');
+    wire(b.querySelector('.swipe'),btns[0],btns[1]);
+  });
+  // salin email
+  var cb=document.getElementById('copy-email'),em=document.getElementById('email');
+  cb.onclick=function(){
+    var txt=em.textContent;
+    function done(){cb.textContent='Tersalin';setTimeout(function(){cb.textContent='Salin';},1600);}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(em);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      cb.textContent='Teks terpilih';setTimeout(function(){cb.textContent='Salin';},1600);
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}
+      else{fallback();}
+    }catch(e){fallback();}
+  };
+})();
+</script>
+
+</body>
+</html>
